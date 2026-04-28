@@ -1,0 +1,25 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-register',
+  imports: [FormsModule],
+  templateUrl: './register.html',
+  styleUrl: './register.css',
+})
+export class Register {
+  book = {
+    title: '',
+    author: '',
+    price: null as number | null,
+  };
+
+  constructor(private router: Router) {}
+
+  onSubmit() {
+    console.log('Regisztrált könyv:', this.book);
+    this.router.navigate(['/note']);
+  }
+}
+

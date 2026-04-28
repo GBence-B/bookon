@@ -1,0 +1,54 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Könyv regisztrálása</h3>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="onSubmit()" #bookForm="ngForm">
+          <div class="mb-3">
+            <label for="title" class="form-label">Cím</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              [(ngModel)]="book.title"
+              required
+              placeholder="Adja meg a könyv címét"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="author" class="form-label">Szerző</label>
+            <input
+              type="text"
+              class="form-control"
+              id="author"
+              name="author"
+              [(ngModel)]="book.author"
+              required
+              placeholder="Adja meg a szerző nevét"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="price" class="form-label">Ár (Ft)</label>
+            <input
+              type="number"
+              class="form-control"
+              id="price"
+              name="price"
+              [(ngModel)]="book.price"
+              required
+              min="0"
+              placeholder="Adja meg az árat"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="!bookForm.form.valid">
+            Regisztrálás
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
